@@ -5,9 +5,7 @@
 ker_col_needed = 1
 ker_num_instr  = 10
 
-ker_conf_words[ker_next_id] = get_bin(int(pow(2,ker_col_needed))-1,CGRA_N_COL) +\
-                                get_bin(ker_start_add, CGRA_IMEM_NL_LOG2) +\
-                                get_bin(ker_num_instr-1, RCS_NUM_CREG_LOG2)
+ker_conf_words[ker_next_id] = kernel_word(ker_col_needed, ker_start_add, ker_num_instr)
 
 # Save current start address
 start_add     = ker_start_add
@@ -24,8 +22,8 @@ k = ker_num_instr
 
 # COLUMN-0
 rcs_instructions[0][start_add+ 0] = rcs_nop_instr
-rcs_instructions[0][start_add+ 1] = [ "RCB",  "IMM",  "SLT", "R3",      "-", "2"]
-rcs_instructions[0][start_add+ 2] = [ "RCB",  "IMM",  "SLT", "R1",      "-", "2"]
+rcs_instructions[0][start_add+ 1] = [ "RCB",  "IMM",  "SLL", "R3",      "-", "2"]
+rcs_instructions[0][start_add+ 2] = [ "RCB",  "IMM",  "SLL", "R1",      "-", "2"]
 rcs_instructions[0][start_add+ 3] = ["SRAM",    "-",  "LWD", "R0",      "-", "-"]
 rcs_instructions[0][start_add+ 4] = [  "R0",   "R1", "SADD",  "-",      "-", "-"]
 rcs_instructions[0][start_add+ 5] = [  "R1",  "IMM", "SADD",  "-",      "-", "4"]
