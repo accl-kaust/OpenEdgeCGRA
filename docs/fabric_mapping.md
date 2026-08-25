@@ -45,6 +45,7 @@ Both phases reconstruct the same design and therefore the same structural finger
 ## Mapping contract
 
 Mapping times are absolute completed-program-counter epochs. The native program counter pauses for target-owned multiplier and column-memory stalls; the manifest reports each epoch's minimum physical cycles. Memory requests use fixed ascending-row arbitration. Direct and indirect accesses remain distinct.
+The advertised `context_count` is the largest complete program that fits both the per-PE instruction capacity and every contiguous kernel-column block: `min(instructions_per_pe, (context_memory_depth - kernel_start_address) // length(kernel_columns))`. A design with no complete epoch is rejected. All four registers share the RTL's single write port, so register-hold templates claim one common write-port resource in their write epoch.
 
 Each fabric instance is one physical PE with stable ID `pe.<column>.<row>`. The same ID is a row-specific direct-I/O endpoint; the `mapping.io` direction distinguishes its input and output pointer use. Lowering requires an exact node/PE/time/direction match, so simultaneous same-direction accesses in one column retain their fixed row-priority meaning.
 
@@ -63,6 +64,7 @@ A DFG node-parameter bind is:
 ```
 
 Every `cgra-mapping/1` decision requires a stable `node` ID. Execution decisions name the mapped DFG node; route and storage decisions name the logical source/value owner. Each declared bind is supplied as a canonical decimal string. Missing node identity, missing or extra binds, non-decimal values, and out-of-range values fail lowering. The native manifest preserves every node-qualified decision.
+Arithmetic immediates are signed 13-bit values. Direct conditional and unconditional control targets are the RTL's raw unsigned 13-bit PC fields and must also fall within the advertised `context_count`.
 
 Conditional branches, indirect jumps, backward edges, and termination must be represented by mapping decisions. Lowering never inserts recurrence branches or relaunch behavior. Unsupported DFG operations have no templates and fail placement.
 
