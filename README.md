@@ -45,6 +45,10 @@ Wether the instruction memory of the PEs should be reloaded is determined by the
 
 ![CGRA Architecture](docs/cgra_exec_steps.png)
 
+## Grail mapping
+
+The target-owned [`fabric.OpenEdgeDesign`](docs/fabric_mapping.md) bridge publishes the schedulable data plane as `cgra-fabric/1`, accepts strict `cgra-mapping/1`, and lowers symbolic decisions through the native instruction and kernel encoders. See the bridge documentation for the HEEPsilon API and timing/control-flow contract.
+
 # Access to data
 There are a number of ways to input data into a CIL execution:
 
